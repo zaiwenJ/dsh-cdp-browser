@@ -1,0 +1,5 @@
+# dsh bundle layer: mount the dsh-cdp-browser plugin (dsh/index.js via the
+# package "./dsh" export). Tools only — no client injection, no llm takeover.
+- insert:
+    - id: dsh-cdp-browser
+      name: 'dsh-cdp-browser'
