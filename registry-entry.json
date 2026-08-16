@@ -8,6 +8,7 @@
     "zh": "让 DSH 直接操控你的浏览器，无需视觉能力：零 spawn 连接已开启调试端口的 Chrome/Edge，截图、像素断言、执行页面 JS，全程无需反复授权。"
   },
   "npm": null,
+  "stars": null,
   "install": "dsh plugin --profile web add github:zaiwenJ/dsh-cdp-browser",
   "added": "2026-08-15"
 }
