@@ -16,13 +16,25 @@ harness, so the model never needs approval again for visual checks.
 ## Setup (once)
 
 1. Install into the profile (done via `dsh plugin --profile web add file:<path>`).
-2. Start your browser with CDP (the provided `edge-debug.cmd` does this):
+2. Start your browser with CDP. For example, on Windows:
 
    ```
    msedge.exe --remote-debugging-port=9222 --remote-allow-origins=* --user-data-dir=<dir> <url>
    ```
 
 3. Restart the Web GUI. The `cdp_*` tools appear in the next session.
+
+### Which endpoint should I use?
+
+Pass the browser's debugging `host` and `port` to `cdp_status`. The defaults
+are `127.0.0.1` and `9222`. The plugin reads `/json/list` over HTTP, then opens
+the selected tab's WebSocket. Use a dedicated browser profile for this setup
+and keep its debugging listener local.
+
+A provider's browser-level `wss://` URL can't be supplied as the plugin's
+`host`. It calls the HTTP discovery endpoints before opening a tab socket.
+For a browser that exposes only a WebSocket, use the provider's direct CDP
+client instructions, such as the [Cloudbrowser connection guide](https://cloudbrowser.tv/docs/connections).
 
 ## Tools
 
